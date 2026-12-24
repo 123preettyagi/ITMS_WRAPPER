@@ -24,7 +24,7 @@ public class CryptographyAES {
 		try {
 			Cipher cipher = Cipher.getInstance("AES/CBC/PKCS5Padding", "SunJCE");
 			byte keyBytes[] = new byte[16];
-			int len = key.length;
+			int len = key.length;		
 			if (len > keyBytes.length) {
 				len = keyBytes.length;
 			}

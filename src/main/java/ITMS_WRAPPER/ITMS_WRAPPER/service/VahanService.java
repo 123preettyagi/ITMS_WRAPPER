@@ -19,6 +19,9 @@ import ITMS_WRAPPER.ITMS_WRAPPER.dto.VahanResponse;
 import ITMS_WRAPPER.ITMS_WRAPPER.util.AesDecryptor;
 import ITMS_WRAPPER.ITMS_WRAPPER.util.CryptographyAES;
 
+
+
+
 @Service
 public class VahanService {
 
@@ -33,7 +36,11 @@ public class VahanService {
 	private final XmlMapper xmlMapper;
 	private final ObjectMapper objectMapper;
 	private final CryptographyAES cryptographyAES;
+	
+	
+	
 
+	
 	public VahanService(VahanClient vahanClient, AesDecryptor aesDecryptor, VahanApiProperties properties,
 			ObjectMapper objectMapper,CryptographyAES cryptographyAES) {
 
@@ -45,7 +52,8 @@ public class VahanService {
 		this.cryptographyAES=cryptographyAES;
 	}
 
-	public VahanResponse getVehicleDetails(String regNo) {
+	public VahanResponse getVehicleDetails(String regNo)
+	{
 
 		try {
 			String response = vahanClient.getDataFromVahanDetails(regNo);
@@ -102,7 +110,7 @@ public class VahanService {
 			log.error("Failed to fetch/decrypt Vahan details for regNo={}", regNo, ex);
 			return VahanResponse.error("Failed to retrieve vehicle details");
 		}
-	}
+	} 
 
 	
 	private boolean isEncryptedResponse(String response) {
@@ -112,11 +120,13 @@ public class VahanService {
 		} catch (IllegalArgumentException ex) {
 			return false;
 		}
-	}
+	} 
 
 	private VahanResponse convertXmlToJson(String xml) throws Exception {
 		JsonNode xmlNode = xmlMapper.readTree(new StringReader(xml));
 		Object jsonData = objectMapper.convertValue(xmlNode, Object.class);
 		return VahanResponse.ok(jsonData);
 	}
+	
 }
+ 

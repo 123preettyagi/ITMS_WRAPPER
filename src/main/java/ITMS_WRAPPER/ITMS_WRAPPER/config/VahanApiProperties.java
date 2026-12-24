@@ -11,6 +11,7 @@ public class VahanApiProperties {
     private String url;
     private String clientId;
     private String securityKey;
+    
 
     public String getUrl() {
         return url;

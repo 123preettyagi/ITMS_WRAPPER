@@ -11,25 +11,22 @@ import org.springframework.web.bind.annotation.RestController;
 import ITMS_WRAPPER.ITMS_WRAPPER.dto.VahanResponse;
 import ITMS_WRAPPER.ITMS_WRAPPER.service.VahanService;
 
-
 @RestController
 @RequestMapping("/api/vahan")
 public class VahanController {
 
-    private final VahanService vahanService;
+	private final VahanService vahanService;
 
-    public VahanController(VahanService vahanService) {
-        this.vahanService = vahanService;
-    }
+	public VahanController(VahanService vahanService) {
+		this.vahanService = vahanService;
+	}
 
-   
-    @GetMapping("/getVehicleDetailsByRegnNo")
-    public ResponseEntity<VahanResponse> getVehicleDetails(@RequestParam @NotBlank String regNo) {
+	@GetMapping("/getVehicleDetailsByRegnNo")
+	public ResponseEntity<VahanResponse> getVehicleDetails(@RequestParam @NotBlank String regNo) {
 
-        VahanResponse response = vahanService.getVehicleDetails(regNo);
+		VahanResponse response = vahanService.getVehicleDetails(regNo);
 
-        return response.isSuccess()
-                ? ResponseEntity.ok(response)
-                : ResponseEntity.badRequest().body(response);
-    }
+		return response.isSuccess() ? ResponseEntity.ok(response) : ResponseEntity.badRequest().body(response);
+	}
+
 }
